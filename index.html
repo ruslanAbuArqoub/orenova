@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <style>
     /* Critical preloader CSS: deliberately first to prevent FOUC. */
     .preloader {
@@ -133,9 +133,39 @@
     }
     .logo { display: inline-flex; align-items: center; gap: .12rem; color: var(--paper); font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
     .logo__star { color: var(--gold); font-size: .72rem; line-height: 1; transform: translate3d(0, -.02rem, 0); }
+    .header-actions { display: flex; align-items: center; gap: clamp(1rem, 2.4vw, 2.5rem); }
     .nav { display: flex; gap: clamp(1.25rem, 3vw, 3rem); }
     .nav a { color: var(--paper); font-size: .72rem; letter-spacing: 0; text-transform: uppercase; opacity: .62; transition: opacity .25s ease; }
     .nav a:hover, .nav a:focus-visible { opacity: 1; }
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: .28rem;
+      direction: ltr;
+    }
+    .lang-switcher button {
+      min-width: 2rem;
+      min-height: 2rem;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(8, 8, 8, .28);
+      color: var(--paper);
+      cursor: pointer;
+      font-size: .62rem;
+      font-weight: 600;
+      opacity: .48;
+      text-transform: uppercase;
+      transition: opacity .25s ease;
+    }
+    .lang-switcher button:hover,
+    .lang-switcher button:focus-visible,
+    .lang-switcher button[aria-pressed="true"] {
+      opacity: 1;
+    }
+    .lang-switcher button[aria-pressed="true"] {
+      color: var(--gold);
+    }
 
     .hero {
       position: relative;
@@ -318,15 +348,200 @@
     .gallery__intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; height: 32svh; padding: 3rem var(--pad); }
     .gallery__intro h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 2.8rem; font-weight: 500; line-height: .95; letter-spacing: 0; }
     .gallery__intro p { max-width: 26rem; margin: 0; color: #68645d; line-height: 1.6; }
-    .gallery__viewport { height: 100svh; overflow: hidden; }
-    .gallery__track { display: flex; width: max-content; height: 100%; padding: 3vh var(--pad); gap: clamp(1rem, 2vw, 2rem); will-change: transform; }
-    .gallery-card { position: relative; flex: 0 0 min(72vw, 58rem); height: 94vh; overflow: hidden; background: #222; }
-    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
-    .gallery-card:hover img { transform: scale(1.025); }
-    .gallery-card::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.78)); pointer-events: none; }
-    .gallery-card figcaption { position: absolute; z-index: 2; inset: auto 2rem 2rem; color: white; }
-    .gallery-card small { color: #d9c391; letter-spacing: 0; text-transform: uppercase; }
-    .gallery-card h3 { margin: .45rem 0 0; font-family: "Playfair Display", serif; font-size: 2.2rem; font-weight: 500; line-height: 1; }
+    .phone-showcase {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #050505;
+      color: var(--paper);
+      isolation: isolate;
+      perspective: 1200px;
+    }
+    .phone-showcase::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(circle at 50% 42%, rgba(214, 184, 121, .14), transparent 34%), linear-gradient(120deg, #050505, #10100f 52%, #050505);
+    }
+    .phone-showcase::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .2;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .phone-stage__copy {
+      position: absolute;
+      inset: 12vh auto auto var(--pad);
+      z-index: 5;
+      max-width: 21rem;
+      opacity: .92;
+    }
+    .phone-stage__copy h3 {
+      margin: .85rem 0 0;
+      font-family: "Playfair Display", serif;
+      font-size: 3.4rem;
+      font-weight: 500;
+      line-height: .95;
+      letter-spacing: 0;
+    }
+    .phone-stage__copy p {
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .phone-stack {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+    .phone-card {
+      position: absolute;
+      width: min(66vw, 58rem);
+      aspect-ratio: 16 / 9;
+      opacity: 0;
+      transform-style: preserve-3d;
+      will-change: transform, opacity;
+    }
+    .phone-card.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) rotateX(6deg) rotateY(-14deg) rotateZ(-1deg);
+    }
+    .phone-device {
+      position: absolute;
+      inset: 0;
+      padding: .72rem;
+      border: 1px solid rgba(242, 239, 231, .22);
+      border-radius: 2.35rem;
+      background: linear-gradient(145deg, #20201e, #050505 54%, #171715);
+      box-shadow: 0 4rem 8rem rgba(0, 0, 0, .58), inset 0 0 0 1px rgba(255, 255, 255, .06);
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+    .phone-device::before {
+      content: "";
+      position: absolute;
+      left: .58rem;
+      top: 50%;
+      z-index: 4;
+      width: 1.15rem;
+      height: 31%;
+      border-radius: 999px;
+      background: #050505;
+      transform: translate3d(0, -50%, 2px);
+    }
+    .phone-device::after {
+      content: "";
+      position: absolute;
+      inset: .35rem;
+      border-radius: 2.05rem;
+      border: 1px solid rgba(255, 255, 255, .08);
+      pointer-events: none;
+      transform: translateZ(3px);
+    }
+    .phone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 1.72rem;
+      background: #000;
+      transform: translateZ(1px);
+    }
+    .phone-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .94;
+      transform: translate3d(0, 0, 0) scale(1.01);
+    }
+    .phone-glass {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, rgba(255, 255, 255, .18), transparent 33%, transparent 68%, rgba(214, 184, 121, .12));
+      mix-blend-mode: screen;
+      pointer-events: none;
+    }
+    .phone-shadow {
+      position: absolute;
+      left: 50%;
+      bottom: 8vh;
+      width: min(46vw, 30rem);
+      height: 4.5rem;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, .52);
+      filter: blur(24px);
+      opacity: .55;
+      transform: translate3d(-50%, 0, -80px) rotateX(70deg);
+      pointer-events: none;
+    }
+    .phone-caption {
+      position: absolute;
+      left: var(--pad);
+      bottom: 12vh;
+      z-index: 6;
+      width: min(25rem, 32vw);
+      opacity: 0;
+      transform: translate3d(0, 1rem, 0);
+      will-change: transform, opacity;
+    }
+    .phone-caption.is-active {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .phone-card__kicker {
+      display: block;
+      color: var(--gold);
+      font-size: .68rem;
+      text-transform: uppercase;
+    }
+    .phone-card__title {
+      display: block;
+      margin-top: .55rem;
+      font-family: "Playfair Display", serif;
+      font-size: 2.45rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .phone-card__meta {
+      display: block;
+      margin-top: .75rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .phone-progress {
+      position: absolute;
+      inset: auto var(--pad) 4vh;
+      z-index: 7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      color: rgba(242, 239, 231, .72);
+      font-size: .68rem;
+      text-transform: uppercase;
+    }
+    .phone-progress__bar {
+      flex: 1;
+      height: 1px;
+      overflow: hidden;
+      background: rgba(242, 239, 231, .16);
+    }
+    .phone-progress__fill {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: var(--gold);
+      transform: translate3d(-100%, 0, 0);
+      will-change: transform;
+    }
 
     .footer-shell { position: relative; z-index: 0; min-height: 100svh; background: #050505; }
     .footer-spacer { min-height: 25svh; background: var(--paper); }
@@ -349,6 +564,8 @@
     @media (max-width: 760px) {
       .site-header { padding-top: 1.25rem; padding-bottom: 1.25rem; }
       .nav, .scroll-cue { display: none; }
+      .header-actions { gap: .75rem; }
+      .lang-switcher button { min-width: 1.8rem; min-height: 1.8rem; font-size: .58rem; }
       .preloader__frame { width: min(84vw, 24rem); min-height: 20rem; }
       .preloader__brand { font-size: 2.25rem; }
       .hero { padding-top: 7rem; padding-bottom: 3rem; }
@@ -361,8 +578,14 @@
       .feature__chrome { inset: .75rem .75rem auto; }
       .feature__cards { display: none; }
       .gallery__intro { height: auto; min-height: 40svh; justify-content: end; }
-      .gallery-card { flex-basis: 84vw; }
-      .gallery-card figcaption { inset: auto 1rem 1rem; }
+      .phone-stage__copy { inset: 8vh var(--pad) auto; max-width: 18rem; }
+      .phone-stage__copy h3 { font-size: 2.7rem; }
+      .phone-stage__copy p { display: none; }
+      .phone-card { width: min(86vw, 34rem); }
+      .phone-caption { top: auto; left: var(--pad); right: var(--pad); bottom: 5.5rem; width: auto; }
+      .phone-card__title { font-size: 1.75rem; }
+      .phone-card__meta { display: none; }
+      .phone-progress { bottom: 2rem; }
     }
 
     @media (max-width: 420px) {
@@ -377,7 +600,8 @@
       .manifesto h2 { font-size: 4rem; }
       .feature__content h2 { font-size: 5.75rem; }
       .gallery__intro h2 { font-size: 4.8rem; }
-      .gallery-card h3 { font-size: 3.25rem; }
+      .phone-stage__copy h3 { font-size: 4.8rem; }
+      .phone-card__title { font-size: 3.25rem; }
       .footer h2 { font-size: 6rem; }
     }
 
@@ -387,7 +611,8 @@
       .manifesto h2 { font-size: 5rem; }
       .feature__content h2 { font-size: 8rem; }
       .gallery__intro h2 { font-size: 6rem; }
-      .gallery-card h3 { font-size: 4rem; }
+      .phone-stage__copy h3 { font-size: 6rem; }
+      .phone-card__title { font-size: 4rem; }
       .footer h2 { font-size: 9rem; }
     }
 
@@ -395,8 +620,51 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .preloader { display: none; }
-      .hero__line > span, .feature__media, .feature__content, .footer { transform: none; opacity: 1; }
+      .hero__line > span, .feature__media, .feature__content, .phone-card, .phone-caption, .footer { transform: none; opacity: 1; }
       body.is-loading { overflow: auto; }
+    }
+
+    html[lang="ar"] body {
+      font-family: "Noto Sans Arabic", "Inter", sans-serif;
+    }
+    html[lang="ar"] .hero__title,
+    html[lang="ar"] .manifesto h2,
+    html[lang="ar"] .feature__content h2,
+    html[lang="ar"] .gallery__intro h2,
+    html[lang="ar"] .phone-stage__copy h3,
+    html[lang="ar"] .phone-card__title,
+    html[lang="ar"] .footer h2 {
+      font-family: "Noto Sans Arabic", "Inter", sans-serif;
+      line-height: 1.12;
+    }
+    html[lang="ar"] .logo,
+    html[lang="ar"] .preloader__brand,
+    html[lang="ar"] .lang-switcher {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    html[dir="rtl"] .hero,
+    html[dir="rtl"] .manifesto,
+    html[dir="rtl"] .feature__content,
+    html[dir="rtl"] .gallery__intro,
+    html[dir="rtl"] .phone-stage__copy,
+    html[dir="rtl"] .phone-caption,
+    html[dir="rtl"] .footer {
+      text-align: right;
+    }
+    html[dir="rtl"] .phone-stage__copy {
+      inset: 12vh var(--pad) auto auto;
+    }
+    html[dir="rtl"] .phone-caption {
+      left: auto;
+      right: var(--pad);
+    }
+    @media (max-width: 760px) {
+      html[dir="rtl"] .phone-stage__copy { inset: 8vh var(--pad) auto; }
+      html[dir="rtl"] .phone-caption { left: var(--pad); right: var(--pad); }
+    }
+    html[dir="rtl"] .scroll-cue {
+      flex-direction: row-reverse;
     }
   </style>
   <noscript>
@@ -406,12 +674,14 @@
       .hero__line > span,
       .feature__media,
       .feature__content,
+      .phone-card,
+      .phone-caption,
       .footer { transform: none; opacity: 1; }
     </style>
   </noscript>
 </head>
 <body class="is-loading">
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <div class="preloader" aria-hidden="true">
     <div class="preloader__frame">
@@ -426,18 +696,25 @@
           <span class="preloader__char">V</span>
           <span class="preloader__char">A</span>
         </p>
-        <span class="preloader__caption">Luxury Digital Atelier</span>
+        <span class="preloader__caption" data-i18n="preloader.caption">Luxury Digital Atelier</span>
       </div>
     </div>
   </div>
 
   <header class="site-header">
     <a class="logo" href="#" aria-label="Orenova home">ORE<span class="logo__star">✦</span>NOVA</a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="#approach">Approach</a>
-      <a href="#work">Selected work</a>
-      <a href="#contact">Start a project</a>
-    </nav>
+    <div class="header-actions">
+      <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="nav.aria">
+        <a href="#approach" data-i18n="nav.approach">Approach</a>
+        <a href="#work" data-i18n="nav.work">Selected work</a>
+        <a href="#contact" data-i18n="nav.contact">Start a project</a>
+      </nav>
+      <div class="lang-switcher" aria-label="Language selector" data-i18n-aria-label="language.aria">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+        <button type="button" data-lang="ru" aria-pressed="false">RU</button>
+      </div>
+    </div>
   </header>
 
   <main id="main">
@@ -446,66 +723,97 @@
         <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
       </div>
       <div>
-        <div class="hero__eyebrow">Independent digital atelier · 2026</div>
+        <div class="hero__eyebrow" data-i18n="hero.eyebrow">Independent digital atelier · 2026</div>
         <h1 class="hero__title" id="hero-title">
-          <span class="hero__line"><span>We Don't Build</span></span>
-          <span class="hero__line"><span>Websites. We Craft</span></span>
-          <span class="hero__line"><span><em>Digital Masterpieces.</em></span></span>
+          <span class="hero__line"><span data-i18n="hero.line1">We Don't Build</span></span>
+          <span class="hero__line"><span data-i18n="hero.line2">Websites. We Craft</span></span>
+          <span class="hero__line"><span><em data-i18n="hero.line3">Digital Masterpieces.</em></span></span>
         </h1>
         <div class="hero__bottom">
-          <p class="hero__copy">Strategy, identity and digital experiences for brands that refuse to be ordinary. Crafted with restraint. Engineered for impact.</p>
-          <div class="scroll-cue">Scroll to explore</div>
+          <p class="hero__copy" data-i18n="hero.copy">Strategy, identity and digital experiences for brands that refuse to be ordinary. Crafted with restraint. Engineered for impact.</p>
+          <div class="scroll-cue" data-i18n="hero.scroll">Scroll to explore</div>
         </div>
       </div>
     </section>
 
     <section class="manifesto" id="approach" aria-labelledby="manifesto-title">
-      <div class="section-kicker">Our philosophy</div>
+      <div class="section-kicker" data-i18n="manifesto.kicker">Our philosophy</div>
       <div>
-        <h2 id="manifesto-title">Precision is the highest form of luxury.</h2>
-        <p>We combine editorial art direction with exacting technology to create digital worlds that feel effortless, distinctive and enduring.</p>
+        <h2 id="manifesto-title" data-i18n="manifesto.title">Precision is the highest form of luxury.</h2>
+        <p data-i18n="manifesto.copy">We combine editorial art direction with exacting technology to create digital worlds that feel effortless, distinctive and enduring.</p>
       </div>
     </section>
 
     <section class="feature" id="experience" aria-labelledby="feature-title">
       <div class="feature__media">
         <div class="feature__chrome">
-          <span>Orenova / Live Preview</span>
+          <span data-i18n="feature.chrome">Orenova / Live Preview</span>
           <span class="feature__chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
-        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="Refined contemporary workspace with dramatic architectural light" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="Refined contemporary workspace with dramatic architectural light" data-i18n-alt="feature.imageAlt" loading="lazy" decoding="async">
         <div class="feature__cards" aria-hidden="true">
-          <div class="feature__card"><span>01 / Identity</span><strong>Magnetic first impression</strong></div>
-          <div class="feature__card"><span>02 / Motion</span><strong>Smooth scroll narratives</strong></div>
-          <div class="feature__card"><span>03 / Speed</span><strong>Built for Core Web Vitals</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card1Kicker">01 / Identity</span><strong data-i18n="feature.card1Title">Magnetic first impression</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card2Kicker">02 / Motion</span><strong data-i18n="feature.card2Title">Smooth scroll narratives</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card3Kicker">03 / Speed</span><strong data-i18n="feature.card3Title">Built for Core Web Vitals</strong></div>
         </div>
       </div>
       <div class="feature__content">
-        <div class="section-kicker">Identity in motion</div>
-        <h2 id="feature-title">Designed to be felt.</h2>
-        <p>A cinematic system where typography, imagery and movement work in concert—turning every interaction into a considered brand moment.</p>
+        <div class="section-kicker" data-i18n="feature.kicker">Identity in motion</div>
+        <h2 id="feature-title" data-i18n="feature.title">Designed to be felt.</h2>
+        <p data-i18n="feature.copy">A cinematic system where typography, imagery and movement work in concert—turning every interaction into a considered brand moment.</p>
       </div>
     </section>
 
     <section class="gallery" id="work" aria-labelledby="work-title">
       <div class="gallery__intro">
-        <h2 id="work-title">Selected worlds</h2>
-        <p>Three expressions. One unwavering standard: work that earns attention without asking for it.</p>
+        <h2 id="work-title" data-i18n="gallery.title">Selected worlds</h2>
+        <p data-i18n="gallery.copy">Live mobile previews, staged like cinematic product reveals and tuned to move with the scroll.</p>
       </div>
-      <div class="gallery__viewport">
-        <div class="gallery__track">
-          <figure class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="Minimal luxury interior with warm neutral tones" loading="lazy" decoding="async">
-            <figcaption><small>Hospitality · 01</small><h3>Amanera</h3></figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="Refined contemporary workspace interior" loading="lazy" decoding="async">
-            <figcaption><small>Architecture · 02</small><h3>Atelier N°7</h3></figcaption>
-          </figure>
-          <figure class="gallery-card">
-            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="High-fashion editorial portrait in monochrome styling" loading="lazy" decoding="async">
-            <figcaption><small>Fashion · 03</small><h3>Élan</h3></figcaption>
-          </figure>
+      <div class="phone-showcase" aria-label="Mobile video showcase" data-i18n-aria-label="gallery.showcaseAria">
+        <div class="phone-stage__copy">
+          <div class="section-kicker" data-i18n="gallery.kicker">Mobile showcase</div>
+          <h3 data-i18n="gallery.stageTitle">Websites in motion.</h3>
+          <p data-i18n="gallery.stageCopy">Each prototype is framed inside a premium device and choreographed through scroll, giving the work the reveal it deserves.</p>
+        </div>
+
+        <div class="phone-stack" aria-hidden="true">
+          <article class="phone-card is-active" data-phone-card>
+            <div class="phone-device">
+              <div class="phone-screen">
+                <video src="assets/videos/showcase-01.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
+                <span class="phone-glass"></span>
+              </div>
+            </div>
+          </article>
+
+          <article class="phone-card" data-phone-card>
+            <div class="phone-device">
+              <div class="phone-screen">
+                <video src="assets/videos/showcase-02.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
+                <span class="phone-glass"></span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="phone-shadow" aria-hidden="true"></div>
+
+        <div class="phone-caption is-active" data-phone-caption>
+          <span class="phone-card__kicker" data-i18n="gallery.phone1Kicker">Preview · 01</span>
+          <strong class="phone-card__title" data-i18n="gallery.phone1Title">Fashion interface study</strong>
+          <span class="phone-card__meta" data-i18n="gallery.phone1Meta">A refined product story with editorial pacing, soft UI contrast and motion-led discovery.</span>
+        </div>
+
+        <div class="phone-caption" data-phone-caption>
+          <span class="phone-card__kicker" data-i18n="gallery.phone2Kicker">Preview · 02</span>
+          <strong class="phone-card__title" data-i18n="gallery.phone2Title">Jewelry commerce concept</strong>
+          <span class="phone-card__meta" data-i18n="gallery.phone2Meta">A darker luxury storefront built around focus, depth and premium product presentation.</span>
+        </div>
+
+        <div class="phone-progress" aria-hidden="true">
+          <span data-i18n="gallery.progress">Scroll the device</span>
+          <span class="phone-progress__bar"><span class="phone-progress__fill"></span></span>
+          <span><span data-phone-index>01</span> / 02</span>
         </div>
       </div>
     </section>
@@ -514,13 +822,13 @@
       <div class="footer-spacer" aria-hidden="true"></div>
       <footer class="footer" id="contact">
         <div>
-          <div class="footer__label">Have an ambitious idea?</div>
-          <h2>Let’s make it <a href="mailto:studio@orenova.com">unforgettable.</a></h2>
+          <div class="footer__label" data-i18n="footer.label">Have an ambitious idea?</div>
+          <h2><span data-i18n="footer.titlePrefix">Let’s make it</span> <a href="mailto:studio@orenova.com" data-i18n="footer.titleLink">unforgettable.</a></h2>
         </div>
         <div class="footer__meta">
           <span>© <span id="year">2026</span> Orenova Studio</span>
-          <span>Amman · Worldwide</span>
-          <a href="#">Back to top ↑</a>
+          <span data-i18n="footer.location">Amman · Worldwide</span>
+          <a href="#" data-i18n="footer.back">Back to top ↑</a>
         </div>
       </footer>
     </div>
@@ -532,6 +840,254 @@
   <script>
     (() => {
       "use strict";
+
+      const translations = {
+        en: {
+          meta: {
+            title: "ORENOVA | Cinematic Digital Experiences",
+            description: "Orenova creates cinematic digital identities and high-performance web experiences for ambitious brands."
+          },
+          skip: "Skip to content",
+          language: { aria: "Language selector" },
+          nav: {
+            aria: "Primary navigation",
+            approach: "Approach",
+            work: "Selected work",
+            contact: "Start a project"
+          },
+          preloader: { caption: "Luxury Digital Atelier" },
+          hero: {
+            eyebrow: "Independent digital atelier · 2026",
+            line1: "We Don't Build",
+            line2: "Websites. We Craft",
+            line3: "Digital Masterpieces.",
+            copy: "Strategy, identity and digital experiences for brands that refuse to be ordinary. Crafted with restraint. Engineered for impact.",
+            scroll: "Scroll to explore"
+          },
+          manifesto: {
+            kicker: "Our philosophy",
+            title: "Precision is the highest form of luxury.",
+            copy: "We combine editorial art direction with exacting technology to create digital worlds that feel effortless, distinctive and enduring."
+          },
+          feature: {
+            chrome: "Orenova / Live Preview",
+            imageAlt: "Refined contemporary workspace with dramatic architectural light",
+            card1Kicker: "01 / Identity",
+            card1Title: "Magnetic first impression",
+            card2Kicker: "02 / Motion",
+            card2Title: "Smooth scroll narratives",
+            card3Kicker: "03 / Speed",
+            card3Title: "Built for Core Web Vitals",
+            kicker: "Identity in motion",
+            title: "Designed to be felt.",
+            copy: "A cinematic system where typography, imagery and movement work in concert, turning every interaction into a considered brand moment."
+          },
+          gallery: {
+            title: "Selected worlds",
+            copy: "Live mobile previews, staged like cinematic product reveals and tuned to move with the scroll.",
+            showcaseAria: "Mobile video showcase",
+            kicker: "Mobile showcase",
+            stageTitle: "Websites in motion.",
+            stageCopy: "Each prototype is framed inside a premium device and choreographed through scroll, giving the work the reveal it deserves.",
+            phone1Kicker: "Preview · 01",
+            phone1Title: "Fashion interface study",
+            phone1Meta: "A refined product story with editorial pacing, soft UI contrast and motion-led discovery.",
+            phone2Kicker: "Preview · 02",
+            phone2Title: "Jewelry commerce concept",
+            phone2Meta: "A darker luxury storefront built around focus, depth and premium product presentation.",
+            progress: "Scroll the device"
+          },
+          footer: {
+            label: "Have an ambitious idea?",
+            titlePrefix: "Let's make it",
+            titleLink: "unforgettable.",
+            location: "Amman · Worldwide",
+            back: "Back to top ↑"
+          }
+        },
+        ar: {
+          meta: {
+            title: "ORENOVA | تجارب رقمية سينمائية",
+            description: "تبتكر Orenova هويات رقمية سينمائية وتجارب ويب عالية الأداء للعلامات الطموحة."
+          },
+          skip: "تخطي إلى المحتوى",
+          language: { aria: "اختيار اللغة" },
+          nav: {
+            aria: "التنقل الرئيسي",
+            approach: "النهج",
+            work: "الأعمال المختارة",
+            contact: "ابدأ مشروعك"
+          },
+          preloader: { caption: "أتيليه رقمي فاخر" },
+          hero: {
+            eyebrow: "أتيليه رقمي مستقل · 2026",
+            line1: "لا نبني مواقع",
+            line2: "نصنع تحفاً",
+            line3: "رقمية.",
+            copy: "استراتيجية، وهوية، وتجارب رقمية للعلامات التي ترفض العادي. تصاغ برصانة. وتُهندس للتأثير.",
+            scroll: "مرر للاستكشاف"
+          },
+          manifesto: {
+            kicker: "فلسفتنا",
+            title: "الدقة هي أعلى درجات الفخامة.",
+            copy: "نمزج الإخراج الفني التحريري بالتقنية الدقيقة لنصنع عوالم رقمية تبدو سلسة، مميزة، وقابلة للبقاء."
+          },
+          feature: {
+            chrome: "Orenova / معاينة مباشرة",
+            imageAlt: "مساحة عمل معاصرة راقية بإضاءة معمارية درامية",
+            card1Kicker: "01 / الهوية",
+            card1Title: "انطباع أول لا يُنسى",
+            card2Kicker: "02 / الحركة",
+            card2Title: "حكايات سلسة مع التمرير",
+            card3Kicker: "03 / السرعة",
+            card3Title: "مبني لمؤشرات Core Web Vitals",
+            kicker: "هوية تتحرك",
+            title: "مصمم ليُشعَر به.",
+            copy: "نظام سينمائي تعمل فيه الطباعة والصورة والحركة بتناغم، لتحويل كل تفاعل إلى لحظة مدروسة للعلامة."
+          },
+          gallery: {
+            title: "عوالم مختارة",
+            copy: "معاينات فيديو حيّة داخل أجهزة فاخرة، تتحرك مع التمرير وكأنها كشف سينمائي عن المنتج.",
+            showcaseAria: "عرض فيديوهات داخل أجهزة هاتف",
+            kicker: "عرض الهاتف",
+            stageTitle: "مواقع تتحرك.",
+            stageCopy: "كل نموذج يظهر داخل جهاز فاخر ويتحرك مع التمرير ليحصل العمل على لحظة الكشف التي يستحقها.",
+            phone1Kicker: "معاينة · 01",
+            phone1Title: "واجهة أزياء تحريرية",
+            phone1Meta: "قصة منتج راقية بإيقاع تحريري، تباين هادئ، واكتشاف تقوده الحركة.",
+            phone2Kicker: "معاينة · 02",
+            phone2Title: "مفهوم متجر مجوهرات",
+            phone2Meta: "واجهة تجارة فاخرة داكنة مبنية على التركيز والعمق وعرض المنتج بشكل راق.",
+            progress: "مرر الجهاز"
+          },
+          footer: {
+            label: "هل لديك فكرة طموحة؟",
+            titlePrefix: "لنجعلها",
+            titleLink: "لا تُنسى.",
+            location: "عمّان · حول العالم",
+            back: "إلى الأعلى ↑"
+          }
+        },
+        ru: {
+          meta: {
+            title: "ORENOVA | Кинематографичные цифровые впечатления",
+            description: "Orenova создаёт кинематографичные цифровые айдентики и высокопроизводительные веб-впечатления для амбициозных брендов."
+          },
+          skip: "Перейти к содержимому",
+          language: { aria: "Выбор языка" },
+          nav: {
+            aria: "Основная навигация",
+            approach: "Подход",
+            work: "Работы",
+            contact: "Начать проект"
+          },
+          preloader: { caption: "Luxury Digital Atelier" },
+          hero: {
+            eyebrow: "Независимое цифровое ателье · 2026",
+            line1: "Мы не строим",
+            line2: "сайты. Мы создаём",
+            line3: "цифровые шедевры.",
+            copy: "Стратегия, айдентика и цифровые впечатления для брендов, которые не хотят быть обычными. Сдержанно в форме. Точно в инженерии.",
+            scroll: "Прокрутите дальше"
+          },
+          manifesto: {
+            kicker: "Наша философия",
+            title: "Точность — высшая форма роскоши.",
+            copy: "Мы соединяем редакционную арт-дирекцию с точной технологией, создавая цифровые миры, которые ощущаются лёгкими, отличительными и долговечными."
+          },
+          feature: {
+            chrome: "Orenova / Живой просмотр",
+            imageAlt: "Изысканное современное рабочее пространство с драматичным архитектурным светом",
+            card1Kicker: "01 / Айдентика",
+            card1Title: "Магнитное первое впечатление",
+            card2Kicker: "02 / Движение",
+            card2Title: "Плавные сценарии прокрутки",
+            card3Kicker: "03 / Скорость",
+            card3Title: "Создано для Core Web Vitals",
+            kicker: "Айдентика в движении",
+            title: "Дизайн, который ощущается.",
+            copy: "Кинематографичная система, где типографика, изображение и движение работают вместе, превращая каждое взаимодействие в продуманный момент бренда."
+          },
+          gallery: {
+            title: "Избранные миры",
+            copy: "Живые мобильные превью, поставленные как кинематографичные продуктовые раскрытия и синхронизированные со скроллом.",
+            showcaseAria: "Витрина мобильных видео",
+            kicker: "Мобильная витрина",
+            stageTitle: "Сайты в движении.",
+            stageCopy: "Каждый прототип помещён в премиальное устройство и раскрывается через прокрутку, чтобы работа получила достойную подачу.",
+            phone1Kicker: "Превью · 01",
+            phone1Title: "Интерфейс для fashion-бренда",
+            phone1Meta: "Утончённая продуктовая история с редакционным ритмом, мягким UI-контрастом и движением.",
+            phone2Kicker: "Превью · 02",
+            phone2Title: "Концепт ювелирного commerce",
+            phone2Meta: "Тёмная премиальная витрина, построенная на фокусе, глубине и выразительной подаче продукта.",
+            progress: "Прокрутите устройство"
+          },
+          footer: {
+            label: "Есть амбициозная идея?",
+            titlePrefix: "Сделаем её",
+            titleLink: "незабываемой.",
+            location: "Амман · по всему миру",
+            back: "Наверх ↑"
+          }
+        }
+      };
+
+      const getTranslation = (dictionary, key) => key.split(".").reduce((value, part) => value && value[part], dictionary);
+      const languageButtons = [...document.querySelectorAll("[data-lang]")];
+      const supportedLanguages = Object.keys(translations);
+      const savedLanguage = (() => {
+        try {
+          return window.localStorage.getItem("orenova-language");
+        } catch (error) {
+          return null;
+        }
+      })();
+      const browserLanguage = (navigator.language || "en").slice(0, 2).toLowerCase();
+      const initialLanguage = supportedLanguages.includes(savedLanguage)
+        ? savedLanguage
+        : supportedLanguages.includes(browserLanguage)
+          ? browserLanguage
+          : "en";
+
+      const applyLanguage = (language) => {
+        const activeLanguage = supportedLanguages.includes(language) ? language : "en";
+        const dictionary = translations[activeLanguage];
+        document.documentElement.lang = activeLanguage;
+        document.documentElement.dir = activeLanguage === "ar" ? "rtl" : "ltr";
+        document.title = dictionary.meta.title;
+        const description = document.querySelector('meta[name="description"]');
+        if (description) description.setAttribute("content", dictionary.meta.description);
+
+        document.querySelectorAll("[data-i18n]").forEach((element) => {
+          const value = getTranslation(dictionary, element.dataset.i18n);
+          if (value) element.textContent = value;
+        });
+        document.querySelectorAll("[data-i18n-alt]").forEach((element) => {
+          const value = getTranslation(dictionary, element.dataset.i18nAlt);
+          if (value) element.setAttribute("alt", value);
+        });
+        document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+          const value = getTranslation(dictionary, element.dataset.i18nAriaLabel);
+          if (value) element.setAttribute("aria-label", value);
+        });
+        languageButtons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.lang === activeLanguage));
+        });
+        try {
+          window.localStorage.setItem("orenova-language", activeLanguage);
+        } catch (error) {
+          // Storage may be unavailable in privacy-restricted contexts.
+        }
+        if (window.ScrollTrigger) {
+          ScrollTrigger.refresh();
+        }
+      };
+
+      languageButtons.forEach((button) => {
+        button.addEventListener("click", () => applyLanguage(button.dataset.lang));
+      });
+      applyLanguage(initialLanguage);
 
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const preloader = document.querySelector(".preloader");
@@ -622,23 +1178,102 @@
         .to(".feature__chrome, .feature__cards", { opacity: 0, ease: "none" }, .28)
         .to(".feature__content", { opacity: 1, y: 0, ease: "power2.out" }, .48);
 
-      const track = document.querySelector(".gallery__track");
-      const viewport = document.querySelector(".gallery__viewport");
-      const horizontalDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+      const phoneCards = gsap.utils.toArray("[data-phone-card]");
+      const phoneCaptions = gsap.utils.toArray("[data-phone-caption]");
+      const phoneIndex = document.querySelector("[data-phone-index]");
+      const phoneVideos = gsap.utils.toArray(".phone-screen video");
 
-      gsap.to(track, {
-        x: () => -horizontalDistance(),
-        ease: "none",
-        scrollTrigger: {
-          trigger: viewport,
-          start: "top top",
-          end: () => `+=${horizontalDistance()}`,
-          scrub: 1,
-          pin: true,
-          invalidateOnRefresh: true,
-          anticipatePin: 1
-        }
+      phoneVideos.forEach((video) => {
+        video.play().catch(() => {
+          video.controls = true;
+        });
       });
+
+      if (phoneCards.length) {
+        gsap.set(phoneCards, {
+          opacity: 0,
+          xPercent: 58,
+          y: 34,
+          rotateX: 8,
+          rotateY: -34,
+          rotateZ: 7,
+          scale: .84
+        });
+        gsap.set(phoneCards[0], {
+          opacity: 1,
+          xPercent: 0,
+          y: 0,
+          rotateX: 6,
+          rotateY: -14,
+          rotateZ: -1,
+          scale: 1
+        });
+        gsap.set(phoneCaptions, { opacity: 0, y: 18 });
+        gsap.set(phoneCaptions[0], { opacity: 1, y: 0 });
+        gsap.set(".phone-progress__fill", { xPercent: -100 });
+
+        const phoneTimeline = gsap.timeline({
+          scrollTrigger: {
+            trigger: ".phone-showcase",
+            start: "top top",
+            end: () => `+=${window.innerHeight * Math.max(phoneCards.length, 2) * 1.15}`,
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: (self) => {
+              if (!phoneIndex) return;
+              const current = Math.min(phoneCards.length, Math.floor(self.progress * phoneCards.length) + 1);
+              phoneIndex.textContent = String(current).padStart(2, "0");
+            }
+          }
+        });
+
+        phoneTimeline.to(".phone-progress__fill", { xPercent: 0, ease: "none", duration: phoneCards.length }, 0);
+
+        phoneCards.slice(1).forEach((card, index) => {
+          const previousCard = phoneCards[index];
+          const previousCaption = phoneCaptions[index];
+          const nextCaption = phoneCaptions[index + 1];
+          const position = index + .25;
+
+          phoneTimeline
+            .to(previousCard, {
+              opacity: 0,
+              xPercent: -58,
+              y: -26,
+              rotateX: 10,
+              rotateY: 34,
+              rotateZ: -7,
+              scale: .84,
+              ease: "power2.inOut",
+              duration: .8
+            }, position)
+            .to(previousCaption, {
+              opacity: 0,
+              y: -16,
+              ease: "power2.inOut",
+              duration: .35
+            }, position)
+            .to(card, {
+              opacity: 1,
+              xPercent: 0,
+              y: 0,
+              rotateX: 6,
+              rotateY: -14,
+              rotateZ: index % 2 === 0 ? 1 : -1,
+              scale: 1,
+              ease: "power2.inOut",
+              duration: .9
+            }, position + .18)
+            .to(nextCaption, {
+              opacity: 1,
+              y: 0,
+              ease: "power2.out",
+              duration: .45
+            }, position + .42);
+        });
+      }
 
       gsap.to(".footer", {
         y: 0,
