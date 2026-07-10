@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Orenova creates cinematic digital identities and high-performance web experiences for ambitious brands.">
-  <title>ORENOVA | Cinematic Digital Experiences</title>
+  <meta name="description" content="ORENOVA تصمّم هويات رقمية وتجارب ويب فاخرة، سريعة، وسينمائية للعلامات التي تريد حضوراً لا يُنسى.">
+  <title>ORENOVA | تجارب رقمية فاخرة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://images.unsplash.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Arabic:wght@300;400;500;600;700&family=Noto+Serif+Arabic:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <style>
     /* Critical preloader CSS: deliberately first to prevent FOUC. */
     .preloader {
@@ -626,6 +626,8 @@
 
     html[lang="ar"] body {
       font-family: "Noto Sans Arabic", "Inter", sans-serif;
+      font-weight: 400;
+      line-height: 1.8;
     }
     html[lang="ar"] .hero__title,
     html[lang="ar"] .manifesto h2,
@@ -634,8 +636,70 @@
     html[lang="ar"] .phone-stage__copy h3,
     html[lang="ar"] .phone-card__title,
     html[lang="ar"] .footer h2 {
-      font-family: "Noto Sans Arabic", "Inter", sans-serif;
-      line-height: 1.12;
+      font-family: "Noto Serif Arabic", "Noto Sans Arabic", serif;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      word-break: keep-all;
+      overflow-wrap: normal;
+    }
+    html[lang="ar"] .hero__title {
+      max-width: min(100%, 12em);
+      line-height: 1.08;
+    }
+    html[lang="ar"] .hero__line {
+      padding-bottom: .12em;
+    }
+    html[lang="ar"] .hero__line > span {
+      white-space: normal;
+    }
+    html[lang="ar"] .hero__copy {
+      max-width: 40rem;
+      font-size: 1.02rem;
+      line-height: 2;
+    }
+    html[lang="ar"] .manifesto {
+      grid-template-columns: .72fr 1.28fr;
+    }
+    html[lang="ar"] .manifesto h2 {
+      max-width: 9em;
+    }
+    html[lang="ar"] .manifesto p,
+    html[lang="ar"] .feature__content p,
+    html[lang="ar"] .gallery__intro p,
+    html[lang="ar"] .phone-stage__copy p,
+    html[lang="ar"] .phone-card__meta {
+      line-height: 1.95;
+    }
+    html[lang="ar"] .feature__content {
+      max-width: 58rem;
+    }
+    html[lang="ar"] .feature__content h2 {
+      max-width: 10em;
+    }
+    html[lang="ar"] .feature__card strong {
+      font-family: "Noto Serif Arabic", "Noto Sans Arabic", serif;
+      line-height: 1.28;
+    }
+    html[lang="ar"] .gallery__intro h2 {
+      max-width: 8em;
+    }
+    html[lang="ar"] .phone-stage__copy {
+      max-width: 28rem;
+    }
+    html[lang="ar"] .phone-stage__copy h3 {
+      max-width: 8em;
+    }
+    html[lang="ar"] .phone-caption {
+      width: min(30rem, 36vw);
+    }
+    html[lang="ar"] .phone-card__title {
+      max-width: 10em;
+    }
+    html[lang="ar"] .footer h2 {
+      max-width: 9em;
+      line-height: 1.08;
     }
     html[lang="ar"] .logo,
     html[lang="ar"] .preloader__brand,
@@ -666,6 +730,50 @@
     html[dir="rtl"] .scroll-cue {
       flex-direction: row-reverse;
     }
+    @media (min-width: 761px) {
+      html[lang="ar"] .hero__title { font-size: clamp(4.6rem, 7.2vw, 7.4rem); }
+      html[lang="ar"] .manifesto h2 { font-size: clamp(3.3rem, 5.1vw, 4.8rem); }
+      html[lang="ar"] .feature__content h2 { font-size: clamp(4.2rem, 7.2vw, 7.4rem); }
+      html[lang="ar"] .gallery__intro h2 { font-size: clamp(4rem, 6vw, 5.7rem); }
+      html[lang="ar"] .phone-stage__copy h3 { font-size: clamp(3.6rem, 5.4vw, 5.4rem); }
+      html[lang="ar"] .phone-card__title { font-size: clamp(2.5rem, 3.7vw, 3.75rem); }
+      html[lang="ar"] .footer h2 { font-size: clamp(5rem, 8vw, 8rem); }
+    }
+    @media (max-width: 760px) {
+      html[lang="ar"] .hero__title {
+        width: min(100%, 13em);
+        max-width: 100%;
+        font-size: clamp(2.8rem, 13vw, 4rem);
+        line-height: 1.14;
+      }
+      html[lang="ar"] .hero__copy {
+        max-width: 24rem;
+        font-size: .98rem;
+        line-height: 1.95;
+      }
+      html[lang="ar"] .manifesto {
+        grid-template-columns: 1fr;
+      }
+      html[lang="ar"] .manifesto h2,
+      html[lang="ar"] .feature__content h2,
+      html[lang="ar"] .gallery__intro h2,
+      html[lang="ar"] .phone-stage__copy h3,
+      html[lang="ar"] .footer h2 {
+        max-width: 100%;
+      }
+      html[lang="ar"] .phone-stage__copy {
+        max-width: 21rem;
+      }
+      html[lang="ar"] .phone-card__title {
+        font-size: 1.9rem;
+      }
+      html[lang="ar"] .phone-caption {
+        width: auto;
+      }
+      html[lang="ar"] .footer h2 {
+        font-size: clamp(3rem, 13vw, 4.2rem);
+      }
+    }
   </style>
   <noscript>
     <style>
@@ -681,7 +789,7 @@
   </noscript>
 </head>
 <body class="is-loading">
-  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">تخطي إلى المحتوى</a>
 
   <div class="preloader" aria-hidden="true">
     <div class="preloader__frame">
@@ -696,7 +804,7 @@
           <span class="preloader__char">V</span>
           <span class="preloader__char">A</span>
         </p>
-        <span class="preloader__caption" data-i18n="preloader.caption">Luxury Digital Atelier</span>
+        <span class="preloader__caption" data-i18n="preloader.caption">استوديو رقمي فاخر</span>
       </div>
     </div>
   </div>
@@ -704,14 +812,14 @@
   <header class="site-header">
     <a class="logo" href="#" aria-label="Orenova home">ORE<span class="logo__star">✦</span>NOVA</a>
     <div class="header-actions">
-      <nav class="nav" aria-label="Primary navigation" data-i18n-aria-label="nav.aria">
-        <a href="#approach" data-i18n="nav.approach">Approach</a>
-        <a href="#work" data-i18n="nav.work">Selected work</a>
-        <a href="#contact" data-i18n="nav.contact">Start a project</a>
+      <nav class="nav" aria-label="التنقل الرئيسي" data-i18n-aria-label="nav.aria">
+        <a href="#approach" data-i18n="nav.approach">أسلوبنا</a>
+        <a href="#work" data-i18n="nav.work">أعمالنا</a>
+        <a href="#contact" data-i18n="nav.contact">ابدأ مشروعك</a>
       </nav>
-      <div class="lang-switcher" aria-label="Language selector" data-i18n-aria-label="language.aria">
-        <button type="button" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" data-lang="ar" aria-pressed="false">AR</button>
+      <div class="lang-switcher" aria-label="اختيار اللغة" data-i18n-aria-label="language.aria">
+        <button type="button" data-lang="ar" aria-pressed="true">AR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
         <button type="button" data-lang="ru" aria-pressed="false">RU</button>
       </div>
     </div>
@@ -723,64 +831,64 @@
         <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
       </div>
       <div>
-        <div class="hero__eyebrow" data-i18n="hero.eyebrow">Independent digital atelier · 2026</div>
+        <div class="hero__eyebrow" data-i18n="hero.eyebrow">استوديو رقمي مستقل · 2026</div>
         <h1 class="hero__title" id="hero-title">
-          <span class="hero__line"><span data-i18n="hero.line1">We Don't Build</span></span>
-          <span class="hero__line"><span data-i18n="hero.line2">Websites. We Craft</span></span>
-          <span class="hero__line"><span><em data-i18n="hero.line3">Digital Masterpieces.</em></span></span>
+          <span class="hero__line"><span data-i18n="hero.line1">لا نصمّم مواقع</span></span>
+          <span class="hero__line"><span data-i18n="hero.line2">نصنع تجارب</span></span>
+          <span class="hero__line"><span><em data-i18n="hero.line3">رقمية فاخرة</em></span></span>
         </h1>
         <div class="hero__bottom">
-          <p class="hero__copy" data-i18n="hero.copy">Strategy, identity and digital experiences for brands that refuse to be ordinary. Crafted with restraint. Engineered for impact.</p>
-          <div class="scroll-cue" data-i18n="hero.scroll">Scroll to explore</div>
+          <p class="hero__copy" data-i18n="hero.copy">نصمّم الاستراتيجية والهوية وتجارب الويب لعلامات تريد حضوراً لا يُنسى. فخامة هادئة، حركة محسوبة، وأداء سريع.</p>
+          <div class="scroll-cue" data-i18n="hero.scroll">مرّر للاستكشاف</div>
         </div>
       </div>
     </section>
 
     <section class="manifesto" id="approach" aria-labelledby="manifesto-title">
-      <div class="section-kicker" data-i18n="manifesto.kicker">Our philosophy</div>
+      <div class="section-kicker" data-i18n="manifesto.kicker">فلسفتنا</div>
       <div>
-        <h2 id="manifesto-title" data-i18n="manifesto.title">Precision is the highest form of luxury.</h2>
-        <p data-i18n="manifesto.copy">We combine editorial art direction with exacting technology to create digital worlds that feel effortless, distinctive and enduring.</p>
+        <h2 id="manifesto-title" data-i18n="manifesto.title">الفخامة تبدأ من الدقّة.</h2>
+        <p data-i18n="manifesto.copy">نمزج الحسّ التحريري بالتقنية الدقيقة لنصنع حضوراً رقمياً هادئاً، مميزاً، وسهل التذكّر.</p>
       </div>
     </section>
 
     <section class="feature" id="experience" aria-labelledby="feature-title">
       <div class="feature__media">
         <div class="feature__chrome">
-          <span data-i18n="feature.chrome">Orenova / Live Preview</span>
+          <span data-i18n="feature.chrome">ORENOVA / معاينة مباشرة</span>
           <span class="feature__chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         </div>
-        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="Refined contemporary workspace with dramatic architectural light" data-i18n-alt="feature.imageAlt" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="مساحة عمل معاصرة راقية بإضاءة معمارية هادئة" data-i18n-alt="feature.imageAlt" loading="lazy" decoding="async">
         <div class="feature__cards" aria-hidden="true">
-          <div class="feature__card"><span data-i18n="feature.card1Kicker">01 / Identity</span><strong data-i18n="feature.card1Title">Magnetic first impression</strong></div>
-          <div class="feature__card"><span data-i18n="feature.card2Kicker">02 / Motion</span><strong data-i18n="feature.card2Title">Smooth scroll narratives</strong></div>
-          <div class="feature__card"><span data-i18n="feature.card3Kicker">03 / Speed</span><strong data-i18n="feature.card3Title">Built for Core Web Vitals</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card1Kicker">01 / الهوية</span><strong data-i18n="feature.card1Title">انطباع أول آسر</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card2Kicker">02 / الحركة</span><strong data-i18n="feature.card2Title">سرد يتحرك بسلاسة</strong></div>
+          <div class="feature__card"><span data-i18n="feature.card3Kicker">03 / الأداء</span><strong data-i18n="feature.card3Title">جاهز لمؤشرات الويب</strong></div>
         </div>
       </div>
       <div class="feature__content">
-        <div class="section-kicker" data-i18n="feature.kicker">Identity in motion</div>
-        <h2 id="feature-title" data-i18n="feature.title">Designed to be felt.</h2>
-        <p data-i18n="feature.copy">A cinematic system where typography, imagery and movement work in concert—turning every interaction into a considered brand moment.</p>
+        <div class="section-kicker" data-i18n="feature.kicker">هوية تتحرك</div>
+        <h2 id="feature-title" data-i18n="feature.title">تجربة تُحَسّ قبل أن تُقرأ.</h2>
+        <p data-i18n="feature.copy">نظام بصري سينمائي يجمع الخط، الصورة، والحركة بتناغم؛ ليحوّل كل تفاعل إلى لحظة محسوبة للعلامة.</p>
       </div>
     </section>
 
     <section class="gallery" id="work" aria-labelledby="work-title">
       <div class="gallery__intro">
-        <h2 id="work-title" data-i18n="gallery.title">Selected worlds</h2>
-        <p data-i18n="gallery.copy">Live mobile previews, staged like cinematic product reveals and tuned to move with the scroll.</p>
+        <h2 id="work-title" data-i18n="gallery.title">نماذج مختارة</h2>
+        <p data-i18n="gallery.copy">معاينات حيّة داخل أجهزة فاخرة، تظهر مع التمرير كأنها كشف سينمائي عن المنتج.</p>
       </div>
-      <div class="phone-showcase" aria-label="Mobile video showcase" data-i18n-aria-label="gallery.showcaseAria">
+      <div class="phone-showcase" aria-label="عرض فيديوهات داخل أجهزة هاتف" data-i18n-aria-label="gallery.showcaseAria">
         <div class="phone-stage__copy">
-          <div class="section-kicker" data-i18n="gallery.kicker">Mobile showcase</div>
-          <h3 data-i18n="gallery.stageTitle">Websites in motion.</h3>
-          <p data-i18n="gallery.stageCopy">Each prototype is framed inside a premium device and choreographed through scroll, giving the work the reveal it deserves.</p>
+          <div class="section-kicker" data-i18n="gallery.kicker">عرض الهاتف</div>
+          <h3 data-i18n="gallery.stageTitle">شاشات تتحرك معك.</h3>
+          <p data-i18n="gallery.stageCopy">كل تجربة تُعرض داخل جهاز أنيق، وتتحرك مع السكروول لتظهر بقيمة العمل الحقيقية.</p>
         </div>
 
         <div class="phone-stack" aria-hidden="true">
           <article class="phone-card is-active" data-phone-card>
             <div class="phone-device">
               <div class="phone-screen">
-                <video src="assets/videos/showcase-01.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
+                <video src="./showcase-01.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
                 <span class="phone-glass"></span>
               </div>
             </div>
@@ -789,7 +897,7 @@
           <article class="phone-card" data-phone-card>
             <div class="phone-device">
               <div class="phone-screen">
-                <video src="assets/videos/showcase-02.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
+                <video src="./showcase-02.mp4" width="1280" height="720" muted autoplay loop playsinline preload="metadata"></video>
                 <span class="phone-glass"></span>
               </div>
             </div>
@@ -799,19 +907,19 @@
         <div class="phone-shadow" aria-hidden="true"></div>
 
         <div class="phone-caption is-active" data-phone-caption>
-          <span class="phone-card__kicker" data-i18n="gallery.phone1Kicker">Preview · 01</span>
-          <strong class="phone-card__title" data-i18n="gallery.phone1Title">Fashion interface study</strong>
-          <span class="phone-card__meta" data-i18n="gallery.phone1Meta">A refined product story with editorial pacing, soft UI contrast and motion-led discovery.</span>
+          <span class="phone-card__kicker" data-i18n="gallery.phone1Kicker">معاينة · 01</span>
+          <strong class="phone-card__title" data-i18n="gallery.phone1Title">واجهة علامة فاخرة</strong>
+          <span class="phone-card__meta" data-i18n="gallery.phone1Meta">إيقاع بصري هادئ، تباين راقٍ، وتجربة تتحرك بثقة من أول لقطة.</span>
         </div>
 
         <div class="phone-caption" data-phone-caption>
-          <span class="phone-card__kicker" data-i18n="gallery.phone2Kicker">Preview · 02</span>
-          <strong class="phone-card__title" data-i18n="gallery.phone2Title">Jewelry commerce concept</strong>
-          <span class="phone-card__meta" data-i18n="gallery.phone2Meta">A darker luxury storefront built around focus, depth and premium product presentation.</span>
+          <span class="phone-card__kicker" data-i18n="gallery.phone2Kicker">معاينة · 02</span>
+          <strong class="phone-card__title" data-i18n="gallery.phone2Title">متجر مجوهرات فاخر</strong>
+          <span class="phone-card__meta" data-i18n="gallery.phone2Meta">واجهة داكنة مبنية على التركيز، العمق، وعرض المنتج بطريقة تليق بتفاصيله.</span>
         </div>
 
         <div class="phone-progress" aria-hidden="true">
-          <span data-i18n="gallery.progress">Scroll the device</span>
+          <span data-i18n="gallery.progress">مرّر للمشاهدة</span>
           <span class="phone-progress__bar"><span class="phone-progress__fill"></span></span>
           <span><span data-phone-index>01</span> / 02</span>
         </div>
@@ -822,13 +930,13 @@
       <div class="footer-spacer" aria-hidden="true"></div>
       <footer class="footer" id="contact">
         <div>
-          <div class="footer__label" data-i18n="footer.label">Have an ambitious idea?</div>
-          <h2><span data-i18n="footer.titlePrefix">Let’s make it</span> <a href="mailto:studio@orenova.com" data-i18n="footer.titleLink">unforgettable.</a></h2>
+          <div class="footer__label" data-i18n="footer.label">عندك فكرة طموحة؟</div>
+          <h2><span data-i18n="footer.titlePrefix">نحوّلها إلى</span> <a href="mailto:studio@orenova.com" data-i18n="footer.titleLink">تجربة لا تُنسى.</a></h2>
         </div>
         <div class="footer__meta">
           <span>© <span id="year">2026</span> Orenova Studio</span>
-          <span data-i18n="footer.location">Amman · Worldwide</span>
-          <a href="#" data-i18n="footer.back">Back to top ↑</a>
+          <span data-i18n="footer.location">عمّان · حول العالم</span>
+          <a href="#" data-i18n="footer.back">إلى الأعلى ↑</a>
         </div>
       </footer>
     </div>
@@ -907,63 +1015,63 @@
         },
         ar: {
           meta: {
-            title: "ORENOVA | تجارب رقمية سينمائية",
-            description: "تبتكر Orenova هويات رقمية سينمائية وتجارب ويب عالية الأداء للعلامات الطموحة."
+            title: "ORENOVA | تجارب رقمية فاخرة",
+            description: "ORENOVA تصمّم هويات رقمية وتجارب ويب فاخرة، سريعة، وسينمائية للعلامات التي تريد حضوراً لا يُنسى."
           },
           skip: "تخطي إلى المحتوى",
           language: { aria: "اختيار اللغة" },
           nav: {
             aria: "التنقل الرئيسي",
-            approach: "النهج",
-            work: "الأعمال المختارة",
+            approach: "أسلوبنا",
+            work: "أعمالنا",
             contact: "ابدأ مشروعك"
           },
-          preloader: { caption: "أتيليه رقمي فاخر" },
+          preloader: { caption: "استوديو رقمي فاخر" },
           hero: {
-            eyebrow: "أتيليه رقمي مستقل · 2026",
-            line1: "لا نبني مواقع",
-            line2: "نصنع تحفاً",
-            line3: "رقمية.",
-            copy: "استراتيجية، وهوية، وتجارب رقمية للعلامات التي ترفض العادي. تصاغ برصانة. وتُهندس للتأثير.",
-            scroll: "مرر للاستكشاف"
+            eyebrow: "استوديو رقمي مستقل · 2026",
+            line1: "لا نصمّم مواقع",
+            line2: "نصنع تجارب",
+            line3: "رقمية فاخرة",
+            copy: "نصمّم الاستراتيجية والهوية وتجارب الويب لعلامات تريد حضوراً لا يُنسى. فخامة هادئة، حركة محسوبة، وأداء سريع.",
+            scroll: "مرّر للاستكشاف"
           },
           manifesto: {
             kicker: "فلسفتنا",
-            title: "الدقة هي أعلى درجات الفخامة.",
-            copy: "نمزج الإخراج الفني التحريري بالتقنية الدقيقة لنصنع عوالم رقمية تبدو سلسة، مميزة، وقابلة للبقاء."
+            title: "الفخامة تبدأ من الدقّة.",
+            copy: "نمزج الحسّ التحريري بالتقنية الدقيقة لنصنع حضوراً رقمياً هادئاً، مميزاً، وسهل التذكّر."
           },
           feature: {
-            chrome: "Orenova / معاينة مباشرة",
-            imageAlt: "مساحة عمل معاصرة راقية بإضاءة معمارية درامية",
+            chrome: "ORENOVA / معاينة مباشرة",
+            imageAlt: "مساحة عمل معاصرة راقية بإضاءة معمارية هادئة",
             card1Kicker: "01 / الهوية",
-            card1Title: "انطباع أول لا يُنسى",
+            card1Title: "انطباع أول آسر",
             card2Kicker: "02 / الحركة",
-            card2Title: "حكايات سلسة مع التمرير",
-            card3Kicker: "03 / السرعة",
-            card3Title: "مبني لمؤشرات Core Web Vitals",
+            card2Title: "سرد يتحرك بسلاسة",
+            card3Kicker: "03 / الأداء",
+            card3Title: "جاهز لمؤشرات الويب",
             kicker: "هوية تتحرك",
-            title: "مصمم ليُشعَر به.",
-            copy: "نظام سينمائي تعمل فيه الطباعة والصورة والحركة بتناغم، لتحويل كل تفاعل إلى لحظة مدروسة للعلامة."
+            title: "تجربة تُحَسّ قبل أن تُقرأ.",
+            copy: "نظام بصري سينمائي يجمع الخط، الصورة، والحركة بتناغم؛ ليحوّل كل تفاعل إلى لحظة محسوبة للعلامة."
           },
           gallery: {
-            title: "عوالم مختارة",
-            copy: "معاينات فيديو حيّة داخل أجهزة فاخرة، تتحرك مع التمرير وكأنها كشف سينمائي عن المنتج.",
+            title: "نماذج مختارة",
+            copy: "معاينات حيّة داخل أجهزة فاخرة، تظهر مع التمرير كأنها كشف سينمائي عن المنتج.",
             showcaseAria: "عرض فيديوهات داخل أجهزة هاتف",
             kicker: "عرض الهاتف",
-            stageTitle: "مواقع تتحرك.",
-            stageCopy: "كل نموذج يظهر داخل جهاز فاخر ويتحرك مع التمرير ليحصل العمل على لحظة الكشف التي يستحقها.",
+            stageTitle: "شاشات تتحرك معك.",
+            stageCopy: "كل تجربة تُعرض داخل جهاز أنيق، وتتحرك مع السكروول لتظهر بقيمة العمل الحقيقية.",
             phone1Kicker: "معاينة · 01",
-            phone1Title: "واجهة أزياء تحريرية",
-            phone1Meta: "قصة منتج راقية بإيقاع تحريري، تباين هادئ، واكتشاف تقوده الحركة.",
+            phone1Title: "واجهة علامة فاخرة",
+            phone1Meta: "إيقاع بصري هادئ، تباين راقٍ، وتجربة تتحرك بثقة من أول لقطة.",
             phone2Kicker: "معاينة · 02",
-            phone2Title: "مفهوم متجر مجوهرات",
-            phone2Meta: "واجهة تجارة فاخرة داكنة مبنية على التركيز والعمق وعرض المنتج بشكل راق.",
-            progress: "مرر الجهاز"
+            phone2Title: "متجر مجوهرات فاخر",
+            phone2Meta: "واجهة داكنة مبنية على التركيز، العمق، وعرض المنتج بطريقة تليق بتفاصيله.",
+            progress: "مرّر للمشاهدة"
           },
           footer: {
-            label: "هل لديك فكرة طموحة؟",
-            titlePrefix: "لنجعلها",
-            titleLink: "لا تُنسى.",
+            label: "عندك فكرة طموحة؟",
+            titlePrefix: "نحوّلها إلى",
+            titleLink: "تجربة لا تُنسى.",
             location: "عمّان · حول العالم",
             back: "إلى الأعلى ↑"
           }
@@ -1036,22 +1144,20 @@
       const getTranslation = (dictionary, key) => key.split(".").reduce((value, part) => value && value[part], dictionary);
       const languageButtons = [...document.querySelectorAll("[data-lang]")];
       const supportedLanguages = Object.keys(translations);
+      const languageStorageKey = "orenova-language-v2";
       const savedLanguage = (() => {
         try {
-          return window.localStorage.getItem("orenova-language");
+          return window.localStorage.getItem(languageStorageKey);
         } catch (error) {
           return null;
         }
       })();
-      const browserLanguage = (navigator.language || "en").slice(0, 2).toLowerCase();
       const initialLanguage = supportedLanguages.includes(savedLanguage)
         ? savedLanguage
-        : supportedLanguages.includes(browserLanguage)
-          ? browserLanguage
-          : "en";
+        : "ar";
 
       const applyLanguage = (language) => {
-        const activeLanguage = supportedLanguages.includes(language) ? language : "en";
+        const activeLanguage = supportedLanguages.includes(language) ? language : "ar";
         const dictionary = translations[activeLanguage];
         document.documentElement.lang = activeLanguage;
         document.documentElement.dir = activeLanguage === "ar" ? "rtl" : "ltr";
@@ -1075,7 +1181,7 @@
           button.setAttribute("aria-pressed", String(button.dataset.lang === activeLanguage));
         });
         try {
-          window.localStorage.setItem("orenova-language", activeLanguage);
+          window.localStorage.setItem(languageStorageKey, activeLanguage);
         } catch (error) {
           // Storage may be unavailable in privacy-restricted contexts.
         }
