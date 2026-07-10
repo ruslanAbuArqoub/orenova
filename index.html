@@ -31,85 +31,34 @@
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
       pointer-events: none;
     }
-    .preloader::after {
-      content: "";
-      position: absolute;
-      inset: 18%;
-      opacity: .2;
-      background: linear-gradient(135deg, transparent, rgba(214, 184, 121, .36), transparent);
-      transform: translate3d(0, 0, 0) rotate(-12deg) scale(.78);
-      pointer-events: none;
-    }
     .preloader__frame {
       position: relative;
-      width: min(82vw, 43rem);
-      min-height: 23rem;
+      width: min(88vw, 43rem);
       display: grid;
       place-items: center;
       opacity: 0;
-      transform: translate3d(0, 0, 0) scale(.96);
+      transform: translate3d(0, 1rem, 0) scale(.96);
       will-change: transform, opacity;
     }
-    .preloader__line {
-      position: absolute;
-      display: block;
-      background: rgba(214, 184, 121, .58);
-      transform: translate3d(0, 0, 0) scale(0);
-      will-change: transform, opacity;
-    }
-    .preloader__line--top,
-    .preloader__line--bottom {
-      left: 0;
-      width: 100%;
-      height: 1px;
-      transform: translate3d(0, 0, 0) scaleX(0);
-      transform-origin: center;
-    }
-    .preloader__line--top { top: 0; }
-    .preloader__line--bottom { bottom: 0; }
-    .preloader__line--left,
-    .preloader__line--right {
-      top: 0;
-      width: 1px;
-      height: 100%;
-      transform: translate3d(0, 0, 0) scaleY(0);
-      transform-origin: center;
-    }
-    .preloader__line--left { left: 0; }
-    .preloader__line--right { right: 0; }
     .brand-lockup {
       position: relative;
       z-index: 2;
       display: grid;
       justify-items: center;
-      gap: 1.4rem;
+      gap: .95rem;
       transform: translate3d(0, 0, 0);
       will-change: transform, opacity;
     }
-    .brand-mark {
-      width: 7.6rem;
-      height: 7.6rem;
-      overflow: visible;
-      color: #d6b879;
-    }
-    .brand-mark__ring,
-    .brand-mark__star {
-      transform-box: fill-box;
-      transform-origin: center;
-      opacity: 0;
-      will-change: transform, opacity;
-    }
-    .brand-mark__ring { transform: scale(.72); }
-    .brand-mark__star { transform: scale(.64) rotate(-18deg); }
     .preloader__brand {
       display: flex;
       align-items: center;
       justify-content: center;
+      gap: .18rem;
       margin: 0;
       color: #f7f1e8;
-      font-family: "Playfair Display", Georgia, serif;
-      font-size: 2.45rem;
-      font-weight: 500;
+      font-family: "Inter", Arial, sans-serif;
+      font-size: 3.15rem;
+      font-weight: 700;
       letter-spacing: 0;
       line-height: 1;
       text-transform: uppercase;
@@ -119,6 +68,11 @@
       opacity: 0;
       transform: translate3d(0, 1.2rem, 0);
       will-change: transform, opacity;
+    }
+    .preloader__star {
+      color: #d6b879;
+      font-size: .78em;
+      transform: translate3d(0, 1.2rem, 0) scale(.8) rotate(-18deg);
     }
     .preloader__caption {
       color: rgba(214, 184, 121, .82);
@@ -177,27 +131,8 @@
       padding: 1.5rem var(--pad);
       border-bottom: 1px solid var(--line);
     }
-    .logo {
-      display: inline-flex;
-      align-items: center;
-      gap: .55rem;
-      font-size: .78rem;
-      font-weight: 600;
-      letter-spacing: 0;
-      text-transform: uppercase;
-    }
-    .logo__mark {
-      width: 1.35rem;
-      height: 1.35rem;
-      color: var(--gold);
-      overflow: visible;
-    }
-    .logo__mark .brand-mark__ring,
-    .logo__mark .brand-mark__star {
-      opacity: 1;
-      transform: none;
-    }
-    .logo__text { color: var(--paper); }
+    .logo { display: inline-flex; align-items: center; gap: .12rem; color: var(--paper); font-size: .78rem; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+    .logo__star { color: var(--gold); font-size: .72rem; line-height: 1; transform: translate3d(0, -.02rem, 0); }
     .nav { display: flex; gap: clamp(1.25rem, 3vw, 3rem); }
     .nav a { color: var(--paper); font-size: .72rem; letter-spacing: 0; text-transform: uppercase; opacity: .62; transition: opacity .25s ease; }
     .nav a:hover, .nav a:focus-visible { opacity: 1; }
@@ -415,8 +350,7 @@
       .site-header { padding-top: 1.25rem; padding-bottom: 1.25rem; }
       .nav, .scroll-cue { display: none; }
       .preloader__frame { width: min(84vw, 24rem); min-height: 20rem; }
-      .brand-mark { width: 6.2rem; height: 6.2rem; }
-      .preloader__brand { font-size: 2.05rem; }
+      .preloader__brand { font-size: 2.25rem; }
       .hero { padding-top: 7rem; padding-bottom: 3rem; }
       .hero__title { width: min(100%, 11.5ch); font-size: 2.72rem; line-height: .98; }
       .hero__bottom { margin-top: 2.5rem; }
@@ -448,7 +382,7 @@
     }
 
     @media (min-width: 1180px) {
-      .preloader__brand { font-size: 5.5rem; }
+      .preloader__brand { font-size: 5rem; }
       .hero__title { font-size: 8.5rem; }
       .manifesto h2 { font-size: 5rem; }
       .feature__content h2 { font-size: 8rem; }
@@ -481,19 +415,12 @@
 
   <div class="preloader" aria-hidden="true">
     <div class="preloader__frame">
-      <span class="preloader__line preloader__line--top"></span>
-      <span class="preloader__line preloader__line--right"></span>
-      <span class="preloader__line preloader__line--bottom"></span>
-      <span class="preloader__line preloader__line--left"></span>
       <div class="brand-lockup">
-        <svg class="brand-mark" viewBox="0 0 160 160" role="img" aria-label="Orenova logo mark">
-          <ellipse class="brand-mark__ring" cx="80" cy="80" rx="50" ry="62" fill="none" stroke="currentColor" stroke-width="16"></ellipse>
-          <path class="brand-mark__star" d="M80 16C84 56 104 76 144 80C104 84 84 104 80 144C76 104 56 84 16 80C56 76 76 56 80 16Z" fill="currentColor"></path>
-        </svg>
         <p class="preloader__brand" aria-label="ORENOVA">
           <span class="preloader__char">O</span>
           <span class="preloader__char">R</span>
           <span class="preloader__char">E</span>
+          <span class="preloader__char preloader__star">✦</span>
           <span class="preloader__char">N</span>
           <span class="preloader__char">O</span>
           <span class="preloader__char">V</span>
@@ -505,13 +432,7 @@
   </div>
 
   <header class="site-header">
-    <a class="logo" href="#" aria-label="Orenova home">
-      <svg class="logo__mark" viewBox="0 0 160 160" aria-hidden="true">
-        <ellipse class="brand-mark__ring" cx="80" cy="80" rx="50" ry="62" fill="none" stroke="currentColor" stroke-width="16"></ellipse>
-        <path class="brand-mark__star" d="M80 16C84 56 104 76 144 80C104 84 84 104 80 144C76 104 56 84 16 80C56 76 76 56 80 16Z" fill="currentColor"></path>
-      </svg>
-      <span class="logo__text">Orenova</span>
-    </a>
+    <a class="logo" href="#" aria-label="Orenova home">ORE<span class="logo__star">✦</span>NOVA</a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="#approach">Approach</a>
       <a href="#work">Selected work</a>
@@ -649,74 +570,33 @@
       intro
         .to(".preloader__frame", {
           opacity: 1,
+          y: 0,
           scale: 1,
-          duration: .7,
+          duration: 1,
           delay: .15
         })
-        .to(".preloader__line--top, .preloader__line--bottom", {
-          scaleX: 1,
-          duration: .9,
-          stagger: .08,
-          ease: "power3.inOut"
-        }, "-=.25")
-        .to(".preloader__line--left, .preloader__line--right", {
-          scaleY: 1,
-          duration: .9,
-          stagger: .08,
-          ease: "power3.inOut"
-        }, "<")
-        .to(".preloader .brand-mark__ring", {
-          opacity: 1,
-          scale: 1,
-          duration: 1.05,
-          ease: "power4.out"
-        }, "-=.55")
-        .to(".preloader .brand-mark__star", {
-          opacity: 1,
-          scale: 1,
-          rotate: 0,
-          duration: .9,
-          ease: "power4.out"
-        }, "-=.82")
         .to(".preloader__char", {
           opacity: 1,
           y: 0,
-          duration: .7,
-          stagger: .055,
+          scale: 1,
+          rotate: 0,
+          duration: .82,
+          stagger: .045,
           ease: "power3.out"
-        }, "-=.48")
+        }, "-=.58")
         .to(".preloader__caption", {
           opacity: .78,
           y: 0,
-          duration: .55,
+          duration: .58,
           ease: "power3.out"
-        }, "-=.34")
-        .to(".preloader__char", {
-          x: (index, element, characters) => {
-            const center = (characters.length - 1) / 2;
-            const spacing = Math.min(26, window.innerWidth * .016);
-            return (index - center) * spacing;
-          },
-          duration: 1,
-          ease: "power3.inOut"
-        }, "+=.35")
+        }, "-=.28")
         .to(".brand-lockup", {
           opacity: 0,
-          y: -28,
-          scale: .96,
-          duration: .78,
+          y: -24,
+          scale: .97,
+          duration: .82,
           ease: "power3.inOut"
-        }, "+=.1")
-        .to(".preloader__line--top, .preloader__line--bottom", {
-          scaleX: 0,
-          duration: .78,
-          ease: "power3.inOut"
-        }, "<")
-        .to(".preloader__line--left, .preloader__line--right", {
-          scaleY: 0,
-          duration: .78,
-          ease: "power3.inOut"
-        }, "<")
+        }, "+=.55")
         .to(".preloader", {
           yPercent: -100,
           duration: 1.45,
@@ -724,7 +604,7 @@
           onComplete: () => document.body.classList.remove("is-loading")
         })
         .fromTo(".hero__media img", { opacity: .18, scale: 1.08 }, { opacity: .42, scale: 1.04, duration: 1.4, ease: "power2.out" }, "-=1.2")
-        .to(".hero__line > span", { yPercent: 0, duration: 1.25, stagger: .12 }, "-=1.05")
+        .to(".hero__line > span", { y: 0, yPercent: 0, duration: 1.25, stagger: .12 }, "-=1.05")
         .fromTo(".hero__eyebrow, .hero__bottom", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .85, stagger: .1 }, "-=.9");
 
       gsap.timeline({
