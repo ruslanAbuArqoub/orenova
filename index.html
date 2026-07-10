@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Orenova creates cinematic digital identities and high-performance web experiences for ambitious brands.">
+  <title>ORENOVA | Cinematic Digital Experiences</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+  <style>
+    /* Critical preloader CSS: deliberately first to prevent FOUC. */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: #000;
+      color: #f6f0e4;
+      will-change: transform;
+    }
+    .preloader::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .24;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.72' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .preloader::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      opacity: .2;
+      background: linear-gradient(135deg, transparent, rgba(214, 184, 121, .36), transparent);
+      transform: translate3d(0, 0, 0) rotate(-12deg) scale(.78);
+      pointer-events: none;
+    }
+    .preloader__frame {
+      position: relative;
+      width: min(82vw, 43rem);
+      min-height: 23rem;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translate3d(0, 0, 0) scale(.96);
+      will-change: transform, opacity;
+    }
+    .preloader__line {
+      position: absolute;
+      display: block;
+      background: rgba(214, 184, 121, .58);
+      transform: translate3d(0, 0, 0) scale(0);
+      will-change: transform, opacity;
+    }
+    .preloader__line--top,
+    .preloader__line--bottom {
+      left: 0;
+      width: 100%;
+      height: 1px;
+      transform: translate3d(0, 0, 0) scaleX(0);
+      transform-origin: center;
+    }
+    .preloader__line--top { top: 0; }
+    .preloader__line--bottom { bottom: 0; }
+    .preloader__line--left,
+    .preloader__line--right {
+      top: 0;
+      width: 1px;
+      height: 100%;
+      transform: translate3d(0, 0, 0) scaleY(0);
+      transform-origin: center;
+    }
+    .preloader__line--left { left: 0; }
+    .preloader__line--right { right: 0; }
+    .brand-lockup {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      justify-items: center;
+      gap: 1.4rem;
+      transform: translate3d(0, 0, 0);
+      will-change: transform, opacity;
+    }
+    .brand-mark {
+      width: 7.6rem;
+      height: 7.6rem;
+      overflow: visible;
+      color: #d6b879;
+    }
+    .brand-mark__ring,
+    .brand-mark__star {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+    .brand-mark__ring { transform: scale(.72); }
+    .brand-mark__star { transform: scale(.64) rotate(-18deg); }
+    .preloader__brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0;
+      color: #f7f1e8;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.45rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .preloader__char {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 1.2rem, 0);
+      will-change: transform, opacity;
+    }
+    .preloader__caption {
+      color: rgba(214, 184, 121, .82);
+      font-size: .66rem;
+      line-height: 1;
+      text-transform: uppercase;
+      opacity: 0;
+      transform: translate3d(0, .8rem, 0);
+      will-change: transform, opacity;
+    }
+
+    :root {
+      --ink: #080808;
+      --ink-soft: #10100f;
+      --paper: #f2efe7;
+      --muted: #a6a29a;
+      --gold: #d6b879;
+      --line: rgba(242, 239, 231, .16);
+      --pad: clamp(1.25rem, 4vw, 4.5rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: var(--ink); color-scheme: dark; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "Inter", sans-serif;
+      font-weight: 300;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.is-loading { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    ::selection { background: var(--gold); color: var(--ink); }
+
+    .skip-link {
+      position: fixed;
+      z-index: 10001;
+      transform: translateY(-150%);
+      padding: .75rem 1rem;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.5rem var(--pad);
+      border-bottom: 1px solid var(--line);
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: uppercase;
+    }
+    .logo__mark {
+      width: 1.35rem;
+      height: 1.35rem;
+      color: var(--gold);
+      overflow: visible;
+    }
+    .logo__mark .brand-mark__ring,
+    .logo__mark .brand-mark__star {
+      opacity: 1;
+      transform: none;
+    }
+    .logo__text { color: var(--paper); }
+    .nav { display: flex; gap: clamp(1.25rem, 3vw, 3rem); }
+    .nav a { color: var(--paper); font-size: .72rem; letter-spacing: 0; text-transform: uppercase; opacity: .62; transition: opacity .25s ease; }
+    .nav a:hover, .nav a:focus-visible { opacity: 1; }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      align-items: end;
+      padding: 8rem var(--pad) clamp(3rem, 7vh, 6rem);
+      isolation: isolate;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(90deg, rgba(8,8,8,.9), rgba(8,8,8,.52) 52%, rgba(8,8,8,.82)), linear-gradient(180deg, rgba(8,8,8,.28), #080808 94%);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      background: #080808;
+    }
+    .hero__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .42;
+      transform: scale(1.04);
+      will-change: transform, opacity;
+    }
+    .hero__eyebrow, .section-kicker { color: var(--gold); font-size: .68rem; letter-spacing: 0; text-transform: uppercase; }
+    .hero__title {
+      max-width: 16ch;
+      margin: 1.2rem 0 0;
+      font-family: "Playfair Display", serif;
+      font-size: 3.15rem;
+      font-weight: 500;
+      line-height: .9;
+      letter-spacing: 0;
+    }
+    .hero__line { display: block; overflow: hidden; padding-bottom: .08em; }
+    .hero__line > span { display: block; transform: translate3d(0, 115%, 0); will-change: transform; }
+    .hero__line em { color: var(--gold); font-weight: 500; }
+    .hero__bottom { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-top: clamp(3rem, 8vh, 7rem); }
+    .hero__copy { max-width: 31rem; margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.7; }
+    .scroll-cue { display: flex; align-items: center; gap: .8rem; color: var(--muted); font-size: .65rem; letter-spacing: 0; text-transform: uppercase; }
+    .scroll-cue::before { content: ""; width: 2.75rem; height: 1px; background: var(--gold); }
+
+    .manifesto { display: grid; grid-template-columns: .65fr 1.35fr; gap: 4rem; padding: clamp(6rem, 13vw, 13rem) var(--pad); }
+    .manifesto h2 { max-width: 14ch; margin: 0; font-family: "Playfair Display", serif; font-size: 2.65rem; font-weight: 500; line-height: 1.05; letter-spacing: 0; }
+    .manifesto p { max-width: 34rem; margin: 2rem 0 0; color: var(--muted); line-height: 1.8; }
+
+    .feature {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      overflow: hidden;
+      background: #030303;
+      isolation: isolate;
+    }
+    .feature::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      opacity: .25;
+      background: linear-gradient(90deg, rgba(214, 184, 121, .12), transparent 24%, transparent 76%, rgba(214, 184, 121, .1));
+    }
+    .feature__media {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(242, 239, 231, .72);
+      border-radius: 1.75rem;
+      overflow: hidden;
+      background: #0a0a0a;
+      box-shadow: 0 2rem 6rem rgba(0, 0, 0, .58);
+      transform: translate3d(0, 0, 0) scale(.42);
+      will-change: transform;
+    }
+    .feature__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0, 0, 0, .3), rgba(0, 0, 0, .84)), linear-gradient(90deg, rgba(0, 0, 0, .54), transparent 52%, rgba(0, 0, 0, .28));
+      pointer-events: none;
+    }
+    .feature__chrome {
+      position: absolute;
+      inset: 1rem 1rem auto;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 2.65rem;
+      padding: 0 .75rem 0 1rem;
+      border: 1px solid rgba(242, 239, 231, .18);
+      border-radius: 999px;
+      background: rgba(3, 3, 3, .72);
+      color: rgba(242, 239, 231, .82);
+      font-size: .68rem;
+      text-transform: uppercase;
+      opacity: 1;
+      will-change: opacity;
+    }
+    .feature__chrome-dots {
+      display: inline-flex;
+      gap: .42rem;
+    }
+    .feature__chrome-dots i {
+      width: .42rem;
+      height: .42rem;
+      border-radius: 50%;
+      background: rgba(214, 184, 121, .72);
+    }
+    .feature__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .74;
+      transform: scale(1.12);
+      will-change: transform;
+    }
+    .feature__cards {
+      position: absolute;
+      inset: 6.4rem 5% auto auto;
+      z-index: 2;
+      display: grid;
+      width: min(28rem, 36vw);
+      grid-template-columns: 1fr;
+      gap: .75rem;
+      opacity: 1;
+      will-change: opacity;
+    }
+    .feature__card {
+      min-height: 5.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: .9rem;
+      border: 1px solid rgba(242, 239, 231, .14);
+      background: rgba(5, 5, 5, .62);
+      color: rgba(242, 239, 231, .92);
+    }
+    .feature__card span {
+      color: var(--gold);
+      font-size: .68rem;
+      text-transform: uppercase;
+    }
+    .feature__card strong {
+      font-family: "Playfair Display", serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .feature__content {
+      position: absolute;
+      z-index: 4;
+      inset: auto var(--pad) 8vh;
+      max-width: 50rem;
+      opacity: 0;
+      transform: translate3d(0, 2rem, 0);
+      will-change: transform, opacity;
+    }
+    .feature__content h2 { margin: .7rem 0 0; font-family: "Playfair Display", serif; font-size: 3.2rem; font-weight: 500; line-height: .92; letter-spacing: 0; }
+    .feature__content p { max-width: 34rem; margin: 1.5rem 0 0; color: #d3d0c9; line-height: 1.7; }
+
+    .gallery { overflow: hidden; background: var(--paper); color: var(--ink); }
+    .gallery__intro { display: flex; align-items: end; justify-content: space-between; gap: 2rem; height: 32svh; padding: 3rem var(--pad); }
+    .gallery__intro h2 { margin: 0; font-family: "Playfair Display", serif; font-size: 2.8rem; font-weight: 500; line-height: .95; letter-spacing: 0; }
+    .gallery__intro p { max-width: 26rem; margin: 0; color: #68645d; line-height: 1.6; }
+    .gallery__viewport { height: 100svh; overflow: hidden; }
+    .gallery__track { display: flex; width: max-content; height: 100%; padding: 3vh var(--pad); gap: clamp(1rem, 2vw, 2rem); will-change: transform; }
+    .gallery-card { position: relative; flex: 0 0 min(72vw, 58rem); height: 94vh; overflow: hidden; background: #222; }
+    .gallery-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+    .gallery-card:hover img { transform: scale(1.025); }
+    .gallery-card::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(0,0,0,.78)); pointer-events: none; }
+    .gallery-card figcaption { position: absolute; z-index: 2; inset: auto 2rem 2rem; color: white; }
+    .gallery-card small { color: #d9c391; letter-spacing: 0; text-transform: uppercase; }
+    .gallery-card h3 { margin: .45rem 0 0; font-family: "Playfair Display", serif; font-size: 2.2rem; font-weight: 500; line-height: 1; }
+
+    .footer-shell { position: relative; z-index: 0; min-height: 100svh; background: #050505; }
+    .footer-spacer { min-height: 25svh; background: var(--paper); }
+    .footer {
+      position: sticky;
+      bottom: 0;
+      min-height: 75svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: clamp(4rem, 8vw, 8rem) var(--pad) 2rem;
+      transform: translate3d(0, 16vh, 0);
+      will-change: transform;
+    }
+    .footer__label { color: var(--gold); font-size: .7rem; letter-spacing: 0; text-transform: uppercase; }
+    .footer h2 { max-width: 12ch; margin: 1rem 0 3rem; font-family: "Playfair Display", serif; font-size: 3.3rem; font-weight: 500; line-height: .88; letter-spacing: 0; }
+    .footer h2 a { border-bottom: .05em solid var(--gold); }
+    .footer__meta { display: flex; justify-content: space-between; gap: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .74rem; letter-spacing: 0; text-transform: uppercase; }
+
+    @media (max-width: 760px) {
+      .site-header { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      .nav, .scroll-cue { display: none; }
+      .preloader__frame { width: min(84vw, 24rem); min-height: 20rem; }
+      .brand-mark { width: 6.2rem; height: 6.2rem; }
+      .preloader__brand { font-size: 2.05rem; }
+      .hero { padding-top: 7rem; padding-bottom: 3rem; }
+      .hero__title { width: min(100%, 11.5ch); font-size: 2.72rem; line-height: .98; }
+      .hero__bottom { margin-top: 2.5rem; }
+      .hero__copy { max-width: 22rem; }
+      .hero__bottom, .gallery__intro, .footer__meta { align-items: start; flex-direction: column; }
+      .manifesto { grid-template-columns: 1fr; gap: 2rem; }
+      .feature__media { transform: scale(.62); }
+      .feature__chrome { inset: .75rem .75rem auto; }
+      .feature__cards { display: none; }
+      .gallery__intro { height: auto; min-height: 40svh; justify-content: end; }
+      .gallery-card { flex-basis: 84vw; }
+      .gallery-card figcaption { inset: auto 1rem 1rem; }
+    }
+
+    @media (max-width: 420px) {
+      .hero__title { width: min(100%, 10.8ch); font-size: 2.55rem; }
+      .footer h2 { font-size: 2.9rem; }
+    }
+
+    @media (min-width: 761px) {
+      .preloader__brand { font-size: 4.25rem; }
+      .hero__title { font-size: 6.2rem; }
+      .hero__copy { font-size: 1.05rem; }
+      .manifesto h2 { font-size: 4rem; }
+      .feature__content h2 { font-size: 5.75rem; }
+      .gallery__intro h2 { font-size: 4.8rem; }
+      .gallery-card h3 { font-size: 3.25rem; }
+      .footer h2 { font-size: 6rem; }
+    }
+
+    @media (min-width: 1180px) {
+      .preloader__brand { font-size: 5.5rem; }
+      .hero__title { font-size: 8.5rem; }
+      .manifesto h2 { font-size: 5rem; }
+      .feature__content h2 { font-size: 8rem; }
+      .gallery__intro h2 { font-size: 6rem; }
+      .gallery-card h3 { font-size: 4rem; }
+      .footer h2 { font-size: 9rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      .preloader { display: none; }
+      .hero__line > span, .feature__media, .feature__content, .footer { transform: none; opacity: 1; }
+      body.is-loading { overflow: auto; }
+    }
+  </style>
+  <noscript>
+    <style>
+      .preloader { display: none; }
+      body.is-loading { overflow: auto; }
+      .hero__line > span,
+      .feature__media,
+      .feature__content,
+      .footer { transform: none; opacity: 1; }
+    </style>
+  </noscript>
+</head>
+<body class="is-loading">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__frame">
+      <span class="preloader__line preloader__line--top"></span>
+      <span class="preloader__line preloader__line--right"></span>
+      <span class="preloader__line preloader__line--bottom"></span>
+      <span class="preloader__line preloader__line--left"></span>
+      <div class="brand-lockup">
+        <svg class="brand-mark" viewBox="0 0 160 160" role="img" aria-label="Orenova logo mark">
+          <ellipse class="brand-mark__ring" cx="80" cy="80" rx="50" ry="62" fill="none" stroke="currentColor" stroke-width="16"></ellipse>
+          <path class="brand-mark__star" d="M80 16C84 56 104 76 144 80C104 84 84 104 80 144C76 104 56 84 16 80C56 76 76 56 80 16Z" fill="currentColor"></path>
+        </svg>
+        <p class="preloader__brand" aria-label="ORENOVA">
+          <span class="preloader__char">O</span>
+          <span class="preloader__char">R</span>
+          <span class="preloader__char">E</span>
+          <span class="preloader__char">N</span>
+          <span class="preloader__char">O</span>
+          <span class="preloader__char">V</span>
+          <span class="preloader__char">A</span>
+        </p>
+        <span class="preloader__caption">Luxury Digital Atelier</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <a class="logo" href="#" aria-label="Orenova home">
+      <svg class="logo__mark" viewBox="0 0 160 160" aria-hidden="true">
+        <ellipse class="brand-mark__ring" cx="80" cy="80" rx="50" ry="62" fill="none" stroke="currentColor" stroke-width="16"></ellipse>
+        <path class="brand-mark__star" d="M80 16C84 56 104 76 144 80C104 84 84 104 80 144C76 104 56 84 16 80C56 76 76 56 80 16Z" fill="currentColor"></path>
+      </svg>
+      <span class="logo__text">Orenova</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#approach">Approach</a>
+      <a href="#work">Selected work</a>
+      <a href="#contact">Start a project</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="true">
+        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="" fetchpriority="high" decoding="async">
+      </div>
+      <div>
+        <div class="hero__eyebrow">Independent digital atelier · 2026</div>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line"><span>We Don't Build</span></span>
+          <span class="hero__line"><span>Websites. We Craft</span></span>
+          <span class="hero__line"><span><em>Digital Masterpieces.</em></span></span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__copy">Strategy, identity and digital experiences for brands that refuse to be ordinary. Crafted with restraint. Engineered for impact.</p>
+          <div class="scroll-cue">Scroll to explore</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="approach" aria-labelledby="manifesto-title">
+      <div class="section-kicker">Our philosophy</div>
+      <div>
+        <h2 id="manifesto-title">Precision is the highest form of luxury.</h2>
+        <p>We combine editorial art direction with exacting technology to create digital worlds that feel effortless, distinctive and enduring.</p>
+      </div>
+    </section>
+
+    <section class="feature" id="experience" aria-labelledby="feature-title">
+      <div class="feature__media">
+        <div class="feature__chrome">
+          <span>Orenova / Live Preview</span>
+          <span class="feature__chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1920&amp;q=85" width="1920" height="1280" alt="Refined contemporary workspace with dramatic architectural light" loading="lazy" decoding="async">
+        <div class="feature__cards" aria-hidden="true">
+          <div class="feature__card"><span>01 / Identity</span><strong>Magnetic first impression</strong></div>
+          <div class="feature__card"><span>02 / Motion</span><strong>Smooth scroll narratives</strong></div>
+          <div class="feature__card"><span>03 / Speed</span><strong>Built for Core Web Vitals</strong></div>
+        </div>
+      </div>
+      <div class="feature__content">
+        <div class="section-kicker">Identity in motion</div>
+        <h2 id="feature-title">Designed to be felt.</h2>
+        <p>A cinematic system where typography, imagery and movement work in concert—turning every interaction into a considered brand moment.</p>
+      </div>
+    </section>
+
+    <section class="gallery" id="work" aria-labelledby="work-title">
+      <div class="gallery__intro">
+        <h2 id="work-title">Selected worlds</h2>
+        <p>Three expressions. One unwavering standard: work that earns attention without asking for it.</p>
+      </div>
+      <div class="gallery__viewport">
+        <div class="gallery__track">
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="Minimal luxury interior with warm neutral tones" loading="lazy" decoding="async">
+            <figcaption><small>Hospitality · 01</small><h3>Amanera</h3></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="Refined contemporary workspace interior" loading="lazy" decoding="async">
+            <figcaption><small>Architecture · 02</small><h3>Atelier N°7</h3></figcaption>
+          </figure>
+          <figure class="gallery-card">
+            <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" width="1600" height="1067" alt="High-fashion editorial portrait in monochrome styling" loading="lazy" decoding="async">
+            <figcaption><small>Fashion · 03</small><h3>Élan</h3></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-shell">
+      <div class="footer-spacer" aria-hidden="true"></div>
+      <footer class="footer" id="contact">
+        <div>
+          <div class="footer__label">Have an ambitious idea?</div>
+          <h2>Let’s make it <a href="mailto:studio@orenova.com">unforgettable.</a></h2>
+        </div>
+        <div class="footer__meta">
+          <span>© <span id="year">2026</span> Orenova Studio</span>
+          <span>Amman · Worldwide</span>
+          <a href="#">Back to top ↑</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.8/dist/lenis.min.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const preloader = document.querySelector(".preloader");
+      document.getElementById("year").textContent = new Date().getFullYear();
+
+      if (reducedMotion || !window.gsap || !window.ScrollTrigger) {
+        document.body.classList.remove("is-loading");
+        if (preloader) preloader.style.display = "none";
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+
+      const lenis = window.Lenis ? new Lenis({
+        duration: 1.15,
+        smoothWheel: true,
+        wheelMultiplier: .9,
+        touchMultiplier: 1.25
+      }) : null;
+
+      if (lenis) {
+        lenis.on("scroll", ScrollTrigger.update);
+        gsap.ticker.add((time) => lenis.raf(time * 1000));
+        gsap.ticker.lagSmoothing(0);
+      }
+
+      const intro = gsap.timeline({
+        defaults: { ease: "power4.out" },
+        onComplete: () => {
+          document.body.classList.remove("is-loading");
+          if (preloader) preloader.style.display = "none";
+          ScrollTrigger.refresh();
+        }
+      });
+
+      intro
+        .to(".preloader__frame", {
+          opacity: 1,
+          scale: 1,
+          duration: .7,
+          delay: .15
+        })
+        .to(".preloader__line--top, .preloader__line--bottom", {
+          scaleX: 1,
+          duration: .9,
+          stagger: .08,
+          ease: "power3.inOut"
+        }, "-=.25")
+        .to(".preloader__line--left, .preloader__line--right", {
+          scaleY: 1,
+          duration: .9,
+          stagger: .08,
+          ease: "power3.inOut"
+        }, "<")
+        .to(".preloader .brand-mark__ring", {
+          opacity: 1,
+          scale: 1,
+          duration: 1.05,
+          ease: "power4.out"
+        }, "-=.55")
+        .to(".preloader .brand-mark__star", {
+          opacity: 1,
+          scale: 1,
+          rotate: 0,
+          duration: .9,
+          ease: "power4.out"
+        }, "-=.82")
+        .to(".preloader__char", {
+          opacity: 1,
+          y: 0,
+          duration: .7,
+          stagger: .055,
+          ease: "power3.out"
+        }, "-=.48")
+        .to(".preloader__caption", {
+          opacity: .78,
+          y: 0,
+          duration: .55,
+          ease: "power3.out"
+        }, "-=.34")
+        .to(".preloader__char", {
+          x: (index, element, characters) => {
+            const center = (characters.length - 1) / 2;
+            const spacing = Math.min(26, window.innerWidth * .016);
+            return (index - center) * spacing;
+          },
+          duration: 1,
+          ease: "power3.inOut"
+        }, "+=.35")
+        .to(".brand-lockup", {
+          opacity: 0,
+          y: -28,
+          scale: .96,
+          duration: .78,
+          ease: "power3.inOut"
+        }, "+=.1")
+        .to(".preloader__line--top, .preloader__line--bottom", {
+          scaleX: 0,
+          duration: .78,
+          ease: "power3.inOut"
+        }, "<")
+        .to(".preloader__line--left, .preloader__line--right", {
+          scaleY: 0,
+          duration: .78,
+          ease: "power3.inOut"
+        }, "<")
+        .to(".preloader", {
+          yPercent: -100,
+          duration: 1.45,
+          ease: "power4.inOut",
+          onComplete: () => document.body.classList.remove("is-loading")
+        })
+        .fromTo(".hero__media img", { opacity: .18, scale: 1.08 }, { opacity: .42, scale: 1.04, duration: 1.4, ease: "power2.out" }, "-=1.2")
+        .to(".hero__line > span", { yPercent: 0, duration: 1.25, stagger: .12 }, "-=1.05")
+        .fromTo(".hero__eyebrow, .hero__bottom", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .85, stagger: .1 }, "-=.9");
+
+      gsap.timeline({
+        scrollTrigger: {
+          trigger: ".feature",
+          start: "top top",
+          end: "+=180%",
+          scrub: 1,
+          pin: true,
+          anticipatePin: 1
+        }
+      })
+        .to(".feature__media", { scale: 1.08, ease: "none" }, 0)
+        .to(".feature__media img", { scale: 1, ease: "none" }, 0)
+        .to(".feature__chrome, .feature__cards", { opacity: 0, ease: "none" }, .28)
+        .to(".feature__content", { opacity: 1, y: 0, ease: "power2.out" }, .48);
+
+      const track = document.querySelector(".gallery__track");
+      const viewport = document.querySelector(".gallery__viewport");
+      const horizontalDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+      gsap.to(track, {
+        x: () => -horizontalDistance(),
+        ease: "none",
+        scrollTrigger: {
+          trigger: viewport,
+          start: "top top",
+          end: () => `+=${horizontalDistance()}`,
+          scrub: 1,
+          pin: true,
+          invalidateOnRefresh: true,
+          anticipatePin: 1
+        }
+      });
+
+      gsap.to(".footer", {
+        y: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: ".footer-shell",
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: 1
+        }
+      });
+
+      window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    })();
+  </script>
+</body>
+</html>
